@@ -1,9 +1,12 @@
+
 import axios from "axios";
 
-// 1. Point to Backend URL (matches server.js routes)
-const API = axios.create({ baseURL: "http://localhost:5000/api/v1" });
+// Connect to deployed Render backend
+const API = axios.create({
+  baseURL: "https://expense-management-backend-gybs.onrender.com/api/v1"
+});
 
-// 2. Attach Token to every request
+// Attach Token to every request
 API.interceptors.request.use((req) => {
   if (localStorage.getItem("user")) {
     const user = JSON.parse(localStorage.getItem("user"));
